@@ -1,0 +1,5 @@
+From: Tom Becker <tom.becker@outlook.com>
+Subject: quick question
+
+hi, do you guys have an integration with slack? just wondering before we sign up.
+thanks

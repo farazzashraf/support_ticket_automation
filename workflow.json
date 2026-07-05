@@ -1,0 +1,761 @@
+{
+  "name": "support ticket system",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {
+          "includeSpamTrash": true
+        }
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "dfd1b8b9-5e78-4bac-a544-77daeab5544d",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "POXP0c1opUbia4sM",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appgxVBYduhgm5tWZ",
+          "mode": "list",
+          "cachedResultName": "support ticket",
+          "cachedResultUrl": "https://airtable.com/appgxVBYduhgm5tWZ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tbluwM8zKB0EkTKZV",
+          "mode": "list",
+          "cachedResultName": "Tickets",
+          "cachedResultUrl": "https://airtable.com/appgxVBYduhgm5tWZ/tbluwM8zKB0EkTKZV"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Ticket ID": "={{ $json.ticketId }}",
+            "Customer Name": "={{ $json.customerName }}",
+            "Company": "={{ $json.company }}",
+            "Sender Email": "={{ $json.senderEmail }}",
+            "Email Subject": "={{ $json.Subject || $json.subject || '' }}",
+            "Email Body": "={{ $json.body }}",
+            "Issue Summary": "={{ $json.issueSummary }}",
+            "Category": "={{ $json.category }}",
+            "Priority": "={{ $json.priority }}",
+            "Sentiment": "={{ $json.sentiment }}",
+            "Product": "={{ $json.product }}",
+            "Suggested Department": "={{ $json.suggestedDepartment }}",
+            "Tags": "={{ $json.tags }}",
+            "Confidence Score": "={{ $json.confidence }}",
+            "Assigned Team": "={{ $json.assignedTeam }}",
+            "Status": "Open",
+            "Internal Notes": "={{ $json.malformed ? 'AI OUTPUT MALFORMED - manual triage. ' : '' }}{{ $json.priorityJustification }}",
+            "Received At": "={{ $json.date || ($json.internalDate ? new Date(Number($json.internalDate)).toISOString() : $now.toISO()) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Ticket ID",
+              "displayName": "Ticket ID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Customer Name",
+              "displayName": "Customer Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sender Email",
+              "displayName": "Sender Email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email Subject",
+              "displayName": "Email Subject",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Email Body",
+              "displayName": "Email Body",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Issue Summary",
+              "displayName": "Issue Summary",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Technical Support",
+                  "value": "Technical Support"
+                },
+                {
+                  "name": "Billing",
+                  "value": "Billing"
+                },
+                {
+                  "name": "Sales Inquiry",
+                  "value": "Sales Inquiry"
+                },
+                {
+                  "name": "Feature Request",
+                  "value": "Feature Request"
+                },
+                {
+                  "name": "Bug Report",
+                  "value": "Bug Report"
+                },
+                {
+                  "name": "Account Access",
+                  "value": "Account Access"
+                },
+                {
+                  "name": "Refund Request",
+                  "value": "Refund Request"
+                },
+                {
+                  "name": "General Inquiry",
+                  "value": "General Inquiry"
+                },
+                {
+                  "name": "Product Feedback",
+                  "value": "Product Feedback"
+                },
+                {
+                  "name": "Account Management",
+                  "value": "Account Management"
+                },
+                {
+                  "name": "Order Issues",
+                  "value": "Order Issues"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Critical",
+                  "value": "Critical"
+                },
+                {
+                  "name": "High",
+                  "value": "High"
+                },
+                {
+                  "name": "Medium",
+                  "value": "Medium"
+                },
+                {
+                  "name": "Low",
+                  "value": "Low"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Sentiment",
+              "displayName": "Sentiment",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Positive",
+                  "value": "Positive"
+                },
+                {
+                  "name": "Neutral",
+                  "value": "Neutral"
+                },
+                {
+                  "name": "Negative",
+                  "value": "Negative"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Product",
+              "displayName": "Product",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Suggested Department",
+              "displayName": "Suggested Department",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Tags",
+              "displayName": "Tags",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Confidence Score",
+              "displayName": "Confidence Score",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Assigned Team",
+              "displayName": "Assigned Team",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Technical Support",
+                  "value": "Technical Support"
+                },
+                {
+                  "name": "Finance",
+                  "value": "Finance"
+                },
+                {
+                  "name": "Sales",
+                  "value": "Sales"
+                },
+                {
+                  "name": "Customer Success",
+                  "value": "Customer Success"
+                },
+                {
+                  "name": "Product Team",
+                  "value": "Product Team"
+                },
+                {
+                  "name": "Support Team A",
+                  "value": "Support Team A"
+                },
+                {
+                  "name": "Finance Team",
+                  "value": "Finance Team"
+                },
+                {
+                  "name": "Support Team B",
+                  "value": "Support Team B"
+                },
+                {
+                  "name": "Engineering Team",
+                  "value": "Engineering Team"
+                },
+                {
+                  "name": "Customer Service Team",
+                  "value": "Customer Service Team"
+                },
+                {
+                  "name": "Logistics Team",
+                  "value": "Logistics Team"
+                },
+                {
+                  "name": "Sales Team",
+                  "value": "Sales Team"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Open",
+                  "value": "Open"
+                },
+                {
+                  "name": "In Progress",
+                  "value": "In Progress"
+                },
+                {
+                  "name": "Waiting for Customer",
+                  "value": "Waiting for Customer"
+                },
+                {
+                  "name": "Resolved",
+                  "value": "Resolved"
+                },
+                {
+                  "name": "Closed",
+                  "value": "Closed"
+                },
+                {
+                  "name": "Pending",
+                  "value": "Pending"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Internal Notes",
+              "displayName": "Internal Notes",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Attachments",
+              "displayName": "Attachments",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Received At",
+              "displayName": "Received At",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Last Updated",
+              "displayName": "Last Updated",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Audit Log",
+              "displayName": "Audit Log",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "faf90e5f-1240-4e41-8662-96eb06309bc6",
+      "name": "Create a record",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "5NTJRv5G0kCXI88V",
+          "name": "Airtable OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Code in JS').first().json.senderEmail }}",
+        "subject": "=Ticket {{ $('Code in JS').first().json.ticketId }} received",
+        "message": "=<p>Hi {{ $('Code in JS').first().json.customerName }},</p>\n<p>We've received your request. Here are the details:</p>\n<ul>\n  <li><b>Ticket ID:</b> {{ $('Code in JS').first().json.ticketId }}</li>\n  <li><b>Summary:</b> {{ $('Code in JS').first().json.issueSummary }}</li>\n  <li><b>Status:</b> Open</li>\n  <li><b>Estimated response time:</b> 24 hours</li>\n</ul>\n<p>Thank you,<br>Support Team</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1456,
+        -96
+      ],
+      "id": "64fd6c27-f2e7-4507-93da-8ad7f82de571",
+      "name": "Send a message",
+      "webhookId": "78964680-9ef3-40b9-b654-54c68022ab94",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "POXP0c1opUbia4sM",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.candidates?.[0]?.content?.parts?.[0]?.text || \"\";\nlet ai;\ntry {\n  ai = JSON.parse(raw.replace(/```json|```/g, \"\").trim());\n} catch (e) {\n  ai = { _malformed: true, _raw: raw };\n}\nconst safe = (v, d) => (v === undefined || v === null || v === \"\" ? d : v);\nconst meta = $('Extract Metadata').first().json;   // <-- FIXED node name\nconst tags = Array.isArray(ai.tags)\n  ? [...new Set(ai.tags.map(t => String(t).toLowerCase().trim()))]\n  : [];\nconst email = meta.senderEmail || \"\";\nconst validEmail = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);\n\n// Derive company from email domain if AI didn't find one\nconst domain = (email.split('@')[1] || '').split('.')[0];\nconst derivedCompany = domain && !['gmail','yahoo','outlook','hotmail','icloud','proton'].includes(domain)\n  ? domain.charAt(0).toUpperCase() + domain.slice(1)\n  : \"\";\n\n// CONFIGURABLE routing map — edit here to rewire teams\nconst TEAM_MAP = {\n  \"Technical Support\": \"Technical Support\",\n  \"Bug Report\": \"Technical Support\",\n  \"Billing\": \"Finance\",\n  \"Refund Request\": \"Finance\",\n  \"Sales Inquiry\": \"Sales\",\n  \"Feature Request\": \"Product Team\",\n  \"Account Access\": \"Customer Success\",\n  \"General Inquiry\": \"Customer Success\"\n};\nconst category = safe(ai.category, \"General Inquiry\");\nreturn [{\n  json: {\n    ticketId: \"TKT-\" + Date.now(),\n    customerName: safe(ai.customer_name, meta.senderName),\n    company: safe(ai.company, derivedCompany),   // <-- uses domain fallback\n    issueSummary: safe(ai.issue_summary, \"No summary\"),\n    detailedDescription: safe(ai.detailed_description, meta.body),\n    category,\n    priority: safe(ai.priority, \"Medium\"),\n    priorityJustification: safe(ai.priority_justification, \"\"),\n    sentiment: safe(ai.sentiment, \"Neutral\"),\n    product: safe(ai.product, \"\"),\n    suggestedDepartment: safe(ai.suggested_department, \"\"),\n    tags: tags.join(\", \"),\n    confidence: Number(safe(ai.confidence_score, 0)),\n    assignedTeam: TEAM_MAP[category] || \"Customer Success\",\n    subject: meta.subject,\n    body: meta.body,\n    receivedAt: meta.receivedAt,\n    senderEmail: validEmail ? email : \"\",\n    emailValid: validEmail,\n    malformed: ai._malformed === true\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        832,
+        0
+      ],
+      "id": "63029b23-1077-4df1-88d7-d428beb1f09d",
+      "name": "Code in JS"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "006fa0c0-e6f0-40d9-897a-1e27a0d65eb3",
+              "leftValue": "={{ $('Code in JS').first().json.emailValid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "6ead5fc3-4d9d-45e0-8ac8-60ed907c574e",
+              "leftValue": "={{ $('Code in JS').first().json.malformed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1248,
+        0
+      ],
+      "id": "77ea0298-0431-487c-bd1a-154d54f32c2f",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "messageId": "={{ $json.id }}",
+        "simple": false,
+        "options": {
+          "dataPropertyAttachmentsPrefixName": "attachment_",
+          "downloadAttachments": true
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "d4273fec-e17a-4ed7-a93d-432063a22a71",
+      "name": "Get Message",
+      "webhookId": "f142bf04-6f7f-4e9c-8b63-5349eaa84d9a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "POXP0c1opUbia4sM",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aae4a484-d7f2-43bd-aca1-05b0c16d683e",
+              "name": "=senderName",
+              "value": "={{ (() => { const f = $json.From || $json.from || ''; return f.includes('<') ? f.split('<')[0].replace(/\"/g,'').trim() : f.split('@')[0]; })() }}",
+              "type": "string"
+            },
+            {
+              "id": "2d235cb5-9010-4db4-b7cd-d1bef6578f79",
+              "name": "senderEmail",
+              "value": "={{ (() => { const f = $json.From || $json.from || ''; const m = f.match(/<(.+?)>/); return m ? m[1] : (f.match(/[\\w.+-]+@[\\w.-]+\\.\\w+/)?.[0] || ''); })() }}",
+              "type": "string"
+            },
+            {
+              "id": "e43daf1f-7cf4-40cb-b0c3-175b4a0b54b1",
+              "name": "=subject",
+              "value": "={{ $json.Subject || $json.subject || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "669b162e-3ca1-499a-8bfb-1f9d2c2ebea1",
+              "name": "=body",
+              "value": "={{ $json.text || $json.textHtml || $json.snippet || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "1b0d9a0a-f954-4d9c-8c09-c2e106a0753e",
+              "name": "receivedAt",
+              "value": "=={{ $json.date || ($json.internalDate ? new Date(Number($json.internalDate)).toISOString() : $now.toISO()) }}",
+              "type": "string"
+            },
+            {
+              "id": "b645ffe9-2910-4fa7-b151-fff60450bb20",
+              "name": "aiPrompt",
+              "value": "=You are a support ticket triage assistant. Read the FULL customer email below and return ONLY valid JSON — no markdown, no code fences, no text before or after the JSON.\n\nRules:\n- Base every field strictly on the email content. Do not invent facts.\n- \"detailed_description\" must be a complete, self-contained summary of the customer's problem in your own words (2–4 sentences). Do not copy the email verbatim and do not cut off mid-sentence.\n- \"issue_summary\" must be exactly one sentence.\n- If a value is unknown or not present, use null (for company/product) or an empty string — never guess.\n- \"tags\" must be an array of 3–6 lowercase keywords.\n- \"confidence_score\" is your confidence in the classification, from 0 to 1.\n- All string values must be valid JSON (escape quotes, no raw line breaks inside a string).\n\nReturn this exact structure:\n{\n  \"customer_name\": string,\n  \"company\": string or null,\n  \"issue_summary\": string (one sentence),\n  \"detailed_description\": string (2-4 complete sentences),\n  \"category\": one of [\"Technical Support\",\"Billing\",\"Sales Inquiry\",\"Feature Request\",\"Bug Report\",\"Account Access\",\"Refund Request\",\"General Inquiry\"],\n  \"priority\": one of [\"Critical\",\"High\",\"Medium\",\"Low\"],\n  \"priority_justification\": string,\n  \"sentiment\": one of [\"Positive\",\"Neutral\",\"Negative\"],\n  \"product\": string or null,\n  \"suggested_department\": string,\n  \"tags\": array of lowercase strings,\n  \"confidence_score\": number between 0 and 1\n}\n\nPriority rules: Critical = outage, data loss, security breach, or business-critical wording. High = blocked workflow or angry paying customer. Medium = normal issue. Low = general question or idea.\n\nEMAIL:\nSender: {{ ($json.From || '').replace(/<.*?>/, '').trim() }} <{{ ($json.From || '').match(/<(.+?)>/)?.[1] || $json.From }}>\nSubject: {{ $json.Subject }}\nBody: {{ $json.text || $json.snippet }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "10547566-a5ea-4614-bf7d-33c59cce4ff1",
+      "name": "Extract Metadata"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [ { parts: [ { text: $json.aiPrompt } ] } ], generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        624,
+        0
+      ],
+      "id": "162076a1-3ef2-427f-bd9d-27f340264b37",
+      "name": "Gemini Request - HTTP",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "MffVzFAaNwYBVbo4",
+          "name": "Header Auth account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JS": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Message": {
+      "main": [
+        [
+          {
+            "node": "Extract Metadata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Metadata": {
+      "main": [
+        [
+          {
+            "node": "Gemini Request - HTTP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Request - HTTP": {
+      "main": [
+        [
+          {
+            "node": "Code in JS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "0c257904-9c88-4460-ac87-b1cf9fcd804a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a1e4a12e0c3be23ffe1a0c408a1c36b4b26c660ccd8cf1bdd5a16acb8775687e"
+  },
+  "nodeGroups": [],
+  "id": "4k0lYzw2bGcUqNkr",
+  "tags": []
+}

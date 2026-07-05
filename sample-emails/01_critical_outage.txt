@@ -1,0 +1,13 @@
+From: Priya Menon <priya.menon@brightloop.io>
+Subject: URGENT - entire dashboard is down, we cannot access anything
+
+Hi team,
+
+Our whole company dashboard has been completely down for the last 40 minutes.
+None of our 60 users can log in and we are losing orders every minute. This is
+a critical outage for us - we are a paying Enterprise customer (BrightLoop).
+
+Please escalate immediately.
+
+Priya Menon
+Head of Operations, BrightLoop
